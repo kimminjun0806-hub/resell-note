@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Vercel
+.vercel
+
+# 로컬 메모
+*.log
+node_modules/
