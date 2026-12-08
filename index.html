@@ -688,6 +688,7 @@
     .r-line.total .v.pos { color: var(--accent); }
     .r-line.total .v.neg { color: var(--danger); }
     .r-line .sub { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .r-line[hidden] { display: none; }
 
     .save-area { margin-top: 4px; }
     .toast {
@@ -1251,14 +1252,15 @@
             <div class="hp-rows">
               <div><span>매입가</span><b class="mono">139,000원</b></div>
               <div><span>배송비</span><b class="mono">4,000원</b></div>
-              <div><span>KREAM 수수료 3%</span><b class="mono">−5,550원</b></div>
+              <div><span>KREAM 수수료 6.6%</span><b class="mono">−12,210원</b></div>
+              <div><span>고정 수수료 (건당)</span><b class="mono">−2,750원</b></div>
             </div>
             <div class="hp-be">
               <span>최소 본전 판매가</span>
-              <strong class="mono">147,423<span>원</span></strong>
+              <strong class="mono">156,050<span>원</span></strong>
             </div>
             <div class="hp-foot">
-              185,000원에 팔면 <b class="mono">+36,450원</b>이 남아요
+              185,000원에 팔면 <b class="mono">+27,040원</b>이 남아요
             </div>
           </aside>
         </div>
@@ -1280,11 +1282,11 @@
             <div class="field">
               <span class="field-label" id="platformLabel">어디에 팔까요? <span class="field-hint">(수수료 자동 입력)</span></span>
               <div class="presets" id="presetList" role="group" aria-labelledby="platformLabel">
-                <button class="chip" type="button" data-platform="kream" data-fee="3">KREAM<span class="rate">3%</span></button>
-                <button class="chip" type="button" data-platform="bunjang" data-fee="3.5">번개장터<span class="rate">3.5%</span></button>
-                <button class="chip" type="button" data-platform="daangn" data-fee="0">당근<span class="rate">0%</span></button>
-                <button class="chip" type="button" data-platform="smartstore" data-fee="5.5">스마트스토어<span class="rate">5.5%</span></button>
-                <button class="chip" type="button" data-platform="custom" data-fee="">직접입력</button>
+                <button class="chip" type="button" data-platform="kream" data-fee="6.6" data-fixed="2750">KREAM<span class="rate">6.6% + 2,750원</span></button>
+                <button class="chip" type="button" data-platform="bunjang" data-fee="6" data-fixed="0">번개장터<span class="rate">6%</span></button>
+                <button class="chip" type="button" data-platform="daangn" data-fee="0" data-fixed="0">당근<span class="rate">0%</span></button>
+                <button class="chip" type="button" data-platform="smartstore" data-fee="5.5" data-fixed="0">스마트스토어<span class="rate">5.5%</span></button>
+                <button class="chip" type="button" data-platform="custom" data-fee="" data-fixed="">직접입력</button>
               </div>
               <div class="platform-tip" id="platformTip">
                 <span class="tip-badge">TIP</span>
@@ -1311,23 +1313,28 @@
             <div class="field-row">
               <div class="field">
                 <label for="feePct">플랫폼 수수료 (%)</label>
-                <input id="feePct" name="feePct" type="number" inputmode="decimal" min="0" max="98" step="0.1" value="3" />
+                <input id="feePct" name="feePct" type="number" inputmode="decimal" min="0" max="98" step="0.1" value="6.6" />
               </div>
               <div class="field">
-                <label for="shipping">배송비 (원)</label>
-                <input id="shipping" name="shipping" type="number" inputmode="numeric" min="0" step="100" value="4000" />
+                <label for="fixedFee">고정 수수료 (원) <span class="field-hint">건당</span></label>
+                <input id="fixedFee" name="fixedFee" type="number" inputmode="numeric" min="0" step="10" value="2750" />
               </div>
             </div>
 
             <div class="field-row">
               <div class="field">
+                <label for="shipping">배송비 (원)</label>
+                <input id="shipping" name="shipping" type="number" inputmode="numeric" min="0" step="100" value="4000" />
+              </div>
+              <div class="field">
                 <label for="packaging">포장비 (원)</label>
                 <input id="packaging" name="packaging" type="number" inputmode="numeric" min="0" step="100" value="0" />
               </div>
-              <div class="field">
-                <label for="extra">기타 비용 (원) <span class="field-hint">검수·반송 대비</span></label>
-                <input id="extra" name="extra" type="number" inputmode="numeric" min="0" step="100" value="0" />
-              </div>
+            </div>
+
+            <div class="field">
+              <label for="extra">기타 비용 (원) <span class="field-hint">검수·반송 대비</span></label>
+              <input id="extra" name="extra" type="number" inputmode="numeric" min="0" step="100" value="0" />
             </div>
 
             <div class="field-actions">
@@ -1336,7 +1343,7 @@
             </div>
 
             <p class="form-note">
-              수수료는 <b>판매가 기준</b>으로 계산합니다. 실제 수수료는 카테고리·등급·결제수단에 따라 다를 수 있으니 정산 내역에서 한 번 확인해 보세요.
+              수수료율은 <b>판매가 기준</b>으로 매기고, <b>고정 수수료</b>는 판매 1건마다 한 번 붙습니다(KREAM은 건당 2,750원). 실제 수수료는 카테고리·등급·결제수단에 따라 다를 수 있으니 정산 내역에서 한 번 확인해 보세요.
             </p>
           </form>
 
@@ -1347,25 +1354,25 @@
                 최소 본전 판매가 (손익분기 판매가)
                 <button class="q" type="button" id="beHelp" aria-label="본전 판매가 설명 보기" title="이 가격에 팔면 순수익이 0원이 되는 판매가예요.">?</button>
               </div>
-              <div class="be-value mono" id="breakEven">147,423<span class="cur">원</span></div>
+              <div class="be-value mono" id="breakEven">156,050<span class="cur">원</span></div>
               <p class="be-sub" id="beSub">이 가격보다 싸게 팔면 손해예요. 여기서부터가 진짜 수익입니다.</p>
               <div class="be-gap" id="beGap" data-state="good">
-                <span id="beGapText">지금 판매가는 본전보다 <span class="mono">+37,577원</span> 위</span>
+                <span id="beGapText">지금 판매가는 본전보다 <span class="mono">+28,950원</span> 위</span>
               </div>
             </div>
 
             <div class="metrics">
               <div class="metric">
                 <div class="metric-label">예상 순수익</div>
-                <div class="metric-value mono pos" id="netProfit">+36,450원</div>
+                <div class="metric-value mono pos" id="netProfit">+27,040원</div>
               </div>
               <div class="metric">
                 <div class="metric-label">ROI · 총투자금 대비</div>
-                <div class="metric-value mono" id="roi">+25.5%</div>
+                <div class="metric-value mono" id="roi">+18.9%</div>
               </div>
               <div class="metric">
                 <div class="metric-label">마진율 · 판매가 대비</div>
-                <div class="metric-value mono" id="margin">19.7%</div>
+                <div class="metric-value mono" id="margin">14.6%</div>
               </div>
             </div>
 
@@ -1375,12 +1382,13 @@
                 <span id="receiptPlatform">KREAM</span>
               </div>
               <div class="r-line"><span>판매가</span><span class="v mono" id="rSell">185,000원</span></div>
-              <div class="r-line minus"><span>플랫폼 수수료 <span class="sub" id="rFeeRate">(3%)</span></span><span class="v mono" id="rFee">−5,550원</span></div>
+              <div class="r-line minus"><span>플랫폼 수수료 <span class="sub" id="rFeeRate">(6.6%)</span></span><span class="v mono" id="rFee">−12,210원</span></div>
+              <div class="r-line minus" id="rFixedLine"><span>고정 수수료 <span class="sub">(건당)</span></span><span class="v mono" id="rFixed">−2,750원</span></div>
               <div class="r-line minus"><span>배송비</span><span class="v mono" id="rShip">−4,000원</span></div>
               <div class="r-line minus"><span>포장비</span><span class="v mono" id="rPack">−0원</span></div>
               <div class="r-line minus"><span>기타 비용</span><span class="v mono" id="rExtra">−0원</span></div>
               <div class="r-line minus"><span>매입가</span><span class="v mono" id="rBuy">−139,000원</span></div>
-              <div class="r-line total"><span>순수익</span><span class="v mono pos" id="rTotal">+36,450원</span></div>
+              <div class="r-line total"><span>순수익</span><span class="v mono pos" id="rTotal">+27,040원</span></div>
 
               <div class="save-area">
                 <button class="btn btn-accent btn-block" type="button" id="saveBtn">이 거래 장부에 저장하기</button>
@@ -1583,15 +1591,22 @@
           <details>
             <summary>최소 본전 판매가는 어떻게 계산되나요?</summary>
             <div class="answer">
-              <code>본전 판매가 = (매입가 + 배송비 + 포장비 + 기타 비용) ÷ (1 − 수수료율)</code><br />
-              예를 들어 매입가 139,000원, 배송비 4,000원, 수수료 3%라면 <code>143,000 ÷ 0.97 ≈ 147,423원</code>이에요.
-              이 가격에 팔면 순수익이 0원, 1원이라도 낮게 팔면 손해입니다.
+              <code>본전 판매가 = (매입가 + 배송비 + 포장비 + 기타 비용 + 고정 수수료) ÷ (1 − 수수료율)</code><br />
+              예를 들어 매입가 139,000원, 배송비 4,000원, KREAM 수수료 6.6%, 고정 수수료 2,750원이라면 <code>(139,000 + 4,000 + 2,750) ÷ 0.934 ≈ 156,049.3</code> → 원 단위로 올려서 <b>156,050원</b>이에요.
+              이 가격에 팔면 수수료 10,299원과 고정 수수료 2,750원을 빼고 남는 게 0.7원, 즉 본전이고, 1원이라도 낮게 팔면 손해입니다.
+            </div>
+          </details>
+          <details>
+            <summary>‘고정 수수료(건당)’는 뭐예요?</summary>
+            <div class="answer">
+              판매가와 상관없이 <b>판매 1건마다 정해진 금액</b>이 붙는 수수료예요. KREAM은 2026년 3월 2일 기준 <b>신규 셀러 레벨1 수수료 6.6%(VAT 포함) + 건당 2,750원(VAT 포함)</b> 구조라서, 수수료율만 넣으면 본전을 약 2,945원 낮게 잡게 됩니다.
+              그래서 계산기는 고정 수수료를 본전 공식의 <b>분자</b>에 더합니다. 번개장터·당근·스마트스토어처럼 건당 수수료가 없는 곳은 <b>0원</b>으로 두면 됩니다.
             </div>
           </details>
           <details>
             <summary>수수료는 몇 %로 넣어야 하나요?</summary>
             <div class="answer">
-              위 계산기의 프리셋(KREAM 3%, 번개장터 3.5%, 당근 0%, 스마트스토어 5.5%)은 <b>초보가 감을 잡기 위한 참고값</b>이에요.
+              위 계산기의 프리셋은 <b>2026년 현행 요율 기준</b>의 참고값이에요. KREAM <b>6.6% + 건당 2,750원</b>(신규 레벨1, VAT 포함) · 번개장터 <b>6%</b>(일반상점) · 당근 <b>0%</b>(직거래) · 스마트스토어 <b>5.5%</b>(판매수수료 + 주문관리수수료 합산 5.0~6.4% 수준).
               실제 수수료는 카테고리·판매자 등급·결제수단·광고비에 따라 달라지니, 첫 정산이 끝나면 실제 차감액을 확인해 직접입력으로 바꿔 보세요.
             </div>
           </details>
@@ -1758,7 +1773,7 @@
       ledger: "resellnote_ledger_v1",
       watch: "resellnote_watch_v1",
       checklist: "resellnote_checklist_v1",
-      calc: "resellnote_calc_v1",
+      calc: "resellnote_calc_v2",
       theme: "resellnote_theme"
     };
 
@@ -1772,14 +1787,16 @@
       var ship = Math.max(0, Number(input.shipping) || 0);
       var pack = Math.max(0, Number(input.packaging) || 0);
       var extra = Math.max(0, Number(input.extra) || 0);
+      var fixed = Math.max(0, Number(input.fixedFee) || 0);
       var feeRaw = Number(input.feePct);
       var feePct = isFinite(feeRaw) ? Math.min(Math.max(feeRaw, 0), 99.9) : 0;
 
       var totalCost = buy + ship + pack + extra;
       var feeRate = feePct / 100;
       var fee = sell * feeRate;
-      var profit = sell - fee - totalCost;
-      var breakEven = feeRate >= 1 ? Infinity : Math.ceil(totalCost / (1 - feeRate));
+      var profit = sell - fee - fixed - totalCost;
+      var breakEvenCost = totalCost + fixed;
+      var breakEven = feeRate >= 1 ? Infinity : Math.ceil(breakEvenCost / (1 - feeRate));
       var roi = totalCost > 0 ? (profit / totalCost) * 100 : 0;
       var margin = sell > 0 ? (profit / sell) * 100 : 0;
 
@@ -1789,10 +1806,12 @@
         shipping: ship,
         packaging: pack,
         extra: extra,
+        fixedFee: fixed,
         feePct: feePct,
         feeRate: feeRate,
         fee: fee,
         totalCost: totalCost,
+        breakEvenCost: breakEvenCost,
         profit: profit,
         breakEven: breakEven,
         gap: breakEven === Infinity ? -Infinity : sell - breakEven,
@@ -1810,23 +1829,23 @@
     var PLATFORMS = {
       kream: {
         name: "KREAM",
-        tip: "<strong>KREAM</strong>은 정품 검수 후 거래돼요. 입찰가에 수수료 약 3%가 붙고, <strong>검수 불합격 시 왕복 배송비</strong>가 나가니 박스·택 상태를 미리 확인하세요. 정산은 검수 완료 후 며칠 걸립니다."
+        tip: "<strong>KREAM</strong>은 2026년 3월 2일부터 <strong>신규 셀러 레벨1 기준 수수료 약 6.6%(VAT 포함)</strong>에 <strong>건당 2,750원(VAT 포함)</strong>이 더해져요. 등급이 올라가면 요율이 낮아지지만 처음엔 이 기준으로 계산하세요. 검수 불합격 시 <strong>왕복 배송비</strong>가 나가니 박스·택 상태를 미리 확인하고, 정산은 검수 완료 후 며칠 걸립니다."
       },
       bunjang: {
         name: "번개장터",
-        tip: "<strong>번개장터</strong>는 안전결제 이용 시 수수료 약 3.5%예요. <strong>배송비를 판매자가 낼지, 구매자가 낼지</strong>를 판매글에 꼭 적어 두세요. 안 하면 분쟁이 생깁니다."
+        tip: "<strong>번개장터</strong>는 2025년 9월 17일 개편 이후 <strong>일반상점 기준 수수료 6%</strong>예요. <strong>배송비를 판매자가 낼지, 구매자가 낼지</strong>를 판매글에 꼭 적어 두세요. 안 하면 분쟁이 생깁니다."
       },
       daangn: {
         name: "당근",
-        tip: "<strong>당근</strong>은 수수료 0%예요. 대신 직거래에서는 <strong>입금 확인 후 물건 전달</strong>이 원칙이고, 택배 거래는 당근 안전결제를 쓰세요. 현금만 믿고 먼저 보내면 안 됩니다."
+        tip: "<strong>당근</strong>은 직거래 기준 수수료 0%예요. <strong>안전결제·바로구매</strong>를 쓰면 3.3% 수수료는 <strong>구매자가 부담</strong>합니다. 직거래에서는 <strong>입금 확인 후 물건 전달</strong>이 원칙이고, 택배 거래는 당근 안전결제를 쓰세요."
       },
       smartstore: {
         name: "스마트스토어",
-        tip: "<strong>스마트스토어</strong>는 수수료 약 5.5%(연동·결제 수수료 포함, 카테고리별 차이)로 가장 높은 편이에요. 대신 검색 노출이 좋고, <strong>정산 주기가 길고 반품 응대</strong>가 필요합니다."
+        tip: "<strong>스마트스토어</strong>는 판매수수료와 주문관리수수료를 합쳐 대략 <strong>5.0~6.4%</strong> 수준(카테고리·판매 방식별 차이)이에요. 기본값은 5.5%로 잡아 두었으니 내 카테고리 요율을 확인해 직접 고쳐 쓰세요. 대신 검색 노출이 좋고, <strong>정산 주기가 길고 반품 응대</strong>가 필요합니다."
       },
       custom: {
         name: "직접입력",
-        tip: "<strong>직접입력</strong>은 실제 정산서를 보고 넣는 게 가장 정확해요. 첫 판매 후 정산 내역에서 <strong>실제 차감된 수수료</strong>를 확인해 여기에 반영해 두세요."
+        tip: "<strong>직접입력</strong>은 실제 정산서를 보고 넣는 게 가장 정확해요. 첫 판매 후 정산 내역에서 <strong>실제 차감된 수수료</strong>와 <strong>건당 고정 수수료</strong>를 확인해 여기에 반영해 두세요."
       }
     };
 
@@ -1868,6 +1887,7 @@
       buyPrice: $("#buyPrice"),
       sellPrice: $("#sellPrice"),
       feePct: $("#feePct"),
+      fixedFee: $("#fixedFee"),
       shipping: $("#shipping"),
       packaging: $("#packaging"),
       extra: $("#extra"),
@@ -1884,6 +1904,8 @@
       rSell: $("#rSell"),
       rFeeRate: $("#rFeeRate"),
       rFee: $("#rFee"),
+      rFixedLine: $("#rFixedLine"),
+      rFixed: $("#rFixed"),
       rShip: $("#rShip"),
       rPack: $("#rPack"),
       rExtra: $("#rExtra"),
@@ -1900,6 +1922,7 @@
         buyPrice: els.buyPrice.value,
         sellPrice: els.sellPrice.value,
         feePct: els.feePct.value,
+        fixedFee: els.fixedFee.value,
         shipping: els.shipping.value,
         packaging: els.packaging.value,
         extra: els.extra.value
@@ -1908,6 +1931,17 @@
 
     function currentResult() {
       return computeResult(readCalcInput());
+    }
+
+    function presetOf(id) {
+      var chip = $('.chip[data-platform="' + id + '"]', els.presetList);
+      if (!chip) return null;
+      var fee = chip.getAttribute("data-fee");
+      var fixed = chip.getAttribute("data-fixed");
+      return {
+        fee: fee === "" || fee === null ? null : Number(fee),
+        fixed: fixed === "" || fixed === null ? null : Number(fixed)
+      };
     }
 
     function setPlatform(id, opts) {
@@ -1920,8 +1954,13 @@
       });
       els.platformTipText.innerHTML = p.tip;
       els.receiptPlatform.textContent = p.name;
-      if (opts && opts.fee !== undefined && opts.fee !== null && opts.fee !== "") {
-        els.feePct.value = opts.fee;
+      // opts.keep: 저장된 값을 다시 불러올 때는 프리셋 값으로 덮어쓰지 않아요.
+      if (!(opts && opts.keep)) {
+        var preset = presetOf(id);
+        var fee = opts && opts.fee !== undefined && opts.fee !== "" ? opts.fee : (preset ? preset.fee : null);
+        var fixed = opts && opts.fixed !== undefined && opts.fixed !== "" ? opts.fixed : (preset ? preset.fixed : null);
+        if (fee !== null && fee !== undefined) els.feePct.value = fee;
+        if (fixed !== null && fixed !== undefined) els.fixedFee.value = fixed;
       }
       updateCalc();
     }
@@ -1969,6 +2008,8 @@
       els.rSell.textContent = won(r.sell);
       els.rFeeRate.textContent = "(" + numFmt.format(r.feePct) + "%)";
       els.rFee.textContent = deduce(r.fee);
+      els.rFixed.textContent = deduce(r.fixedFee);
+      els.rFixedLine.hidden = !(r.fixedFee > 0);
       els.rShip.textContent = deduce(r.shipping);
       els.rPack.textContent = deduce(r.packaging);
       els.rExtra.textContent = deduce(r.extra);
@@ -1988,17 +2029,19 @@
       el.className = cls;
     }
 
-    ["buyPrice", "sellPrice", "feePct", "shipping", "packaging", "extra"].forEach(function (key) {
+    ["buyPrice", "sellPrice", "feePct", "fixedFee", "shipping", "packaging", "extra"].forEach(function (key) {
       var el = els[key];
       if (!el) return;
       el.addEventListener("input", function () {
         updateCalc();
-        if (key === "feePct" && calcState.platform !== "custom") {
-          var preset = PLATFORMS[calcState.platform];
-          var expected = preset && $('.chip[data-platform="' + calcState.platform + '"]', els.presetList);
-          var expectedFee = expected ? Number(expected.getAttribute("data-fee")) : NaN;
-          if (isFinite(expectedFee) && Number(el.value) !== expectedFee) {
-            setPlatform("custom", { fee: el.value });
+        if ((key === "feePct" || key === "fixedFee") && calcState.platform !== "custom") {
+          var preset = presetOf(calcState.platform);
+          var differs = preset && (
+            (key === "feePct" && preset.fee !== null && Number(el.value) !== preset.fee) ||
+            (key === "fixedFee" && preset.fixed !== null && Number(el.value) !== preset.fixed)
+          );
+          if (differs) {
+            setPlatform("custom", { fee: els.feePct.value, fixed: els.fixedFee.value });
           }
         }
       });
@@ -2013,11 +2056,12 @@
       if (!btn) return;
       var id = btn.getAttribute("data-platform");
       var fee = btn.getAttribute("data-fee");
+      var fixed = btn.getAttribute("data-fixed");
       if (id === "custom") {
         setPlatform("custom", {});
         els.feePct.focus();
       } else {
-        setPlatform(id, { fee: fee });
+        setPlatform(id, { fee: fee, fixed: fixed });
       }
     });
 
@@ -2026,9 +2070,9 @@
       els.buyPrice.value = 139000;
       els.sellPrice.value = 185000;
       els.shipping.value = 4000;
-      els.packaging.value = 1000;
+      els.packaging.value = 0;
       els.extra.value = 0;
-      setPlatform("kream", { fee: 3 });
+      setPlatform("kream", { fee: 6.6, fixed: 2750 });
       saveCalcInputs();
     });
 
@@ -2039,7 +2083,8 @@
       els.shipping.value = "";
       els.packaging.value = "";
       els.extra.value = "";
-      setPlatform("kream", { fee: 3 });
+      els.fixedFee.value = "";
+      setPlatform("kream", { fee: 6.6, fixed: 2750 });
       saveCalcInputs();
     });
 
@@ -2051,6 +2096,7 @@
         buyPrice: els.buyPrice.value,
         sellPrice: els.sellPrice.value,
         feePct: els.feePct.value,
+        fixedFee: els.fixedFee.value,
         shipping: els.shipping.value,
         packaging: els.packaging.value,
         extra: els.extra.value,
@@ -2062,11 +2108,11 @@
       var saved = store.get(KEYS.calc, null);
       if (!saved || typeof saved !== "object") return;
       if (saved.productName != null) els.productName.value = saved.productName;
-      ["buyPrice", "sellPrice", "feePct", "shipping", "packaging", "extra"].forEach(function (k) {
+      ["buyPrice", "sellPrice", "feePct", "fixedFee", "shipping", "packaging", "extra"].forEach(function (k) {
         if (saved[k] != null && saved[k] !== "") els[k].value = saved[k];
       });
       if (saved.platform && PLATFORMS[saved.platform]) {
-        setPlatform(saved.platform, {});
+        setPlatform(saved.platform, { keep: true });
       }
     }
 
@@ -2087,6 +2133,7 @@
         buy: r.buy,
         sell: r.sell,
         feePct: r.feePct,
+        fixedFee: r.fixedFee,
         shipping: r.shipping,
         packaging: r.packaging,
         extra: r.extra,
@@ -2468,6 +2515,7 @@
         buyPrice: it.buy,
         sellPrice: it.sell,
         feePct: it.feePct,
+        fixedFee: it.fixedFee,
         shipping: it.shipping,
         packaging: it.packaging,
         extra: it.extra
@@ -2558,6 +2606,7 @@
         els.buyPrice.value = it.buy;
         els.sellPrice.value = it.sell;
         els.feePct.value = it.feePct;
+        els.fixedFee.value = it.fixedFee || 0;
         els.shipping.value = it.shipping;
         els.packaging.value = it.packaging;
         els.extra.value = it.extra;
@@ -2606,12 +2655,12 @@
         switchTab("ledger");
         return;
       }
-      var rows = [["상품명", "플랫폼", "상태", "매입가", "판매가", "수수료(%)", "배송비", "포장비", "기타비용", "순수익", "ROI(%)", "기록일"]];
+      var rows = [["상품명", "플랫폼", "상태", "매입가", "판매가", "수수료(%)", "고정수수료", "배송비", "포장비", "기타비용", "순수익", "ROI(%)", "기록일"]];
       list.forEach(function (it) {
         var m = entryMetrics(it);
         rows.push([
           it.name, it.platform, it.status === "sold" ? "판매완료" : "보유중",
-          m.buy, m.sell, m.feePct, m.shipping, m.packaging, m.extra,
+          m.buy, m.sell, m.feePct, m.fixedFee, m.shipping, m.packaging, m.extra,
           Math.round(m.profit), Math.round(m.roi * 10) / 10, it.createdAt || ""
         ]);
       });
