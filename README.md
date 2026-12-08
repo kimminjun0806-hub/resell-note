@@ -3,6 +3,7 @@
 > **리셀을 처음 시작하는 사람**을 위한 무료 웹 도구.
 > 매입가만 넣으면 **최소 본전 판매가(손익분기 판매가)** 를 바로 알려주고, 4곳 시세 확인과 장부 기록까지 한 화면에서 끝납니다.
 
+- **저장소**: <https://github.com/kimminjun0806-hub/resell-note>
 - **성격**: 정적 웹사이트 1장 + Vercel 서버리스 함수 1개 (프레임워크 없음, 빌드 없음)
 - **비용**: Vercel 무료(Hobby) 플랜 기준 **0원**으로 배포 가능
 - **로그인·회원가입**: 없음. 입력한 장부/시세 데이터는 **사용자 브라우저(localStorage)** 에만 저장됩니다.
@@ -69,14 +70,8 @@ vercel dev          # http://localhost:3000
 
 ## 4. Vercel에 무료 배포하기 (GitHub 연동)
 
-1. 이 폴더를 GitHub 저장소로 올립니다. (이미 `resell-note` 저장소에 올라가 있다면 3번으로)
-   ```bash
-   cd public-resell-web
-   git init -b main
-   git add .
-   git commit -m "feat: 리셀 노트 초기 버전"
-   gh repo create resell-note --public --source=. --push
-   ```
+1. 코드는 이미 GitHub 저장소 <https://github.com/kimminjun0806-hub/resell-note> 에 올라가 있습니다.
+   (새로 클론해서 작업할 때는 `git clone https://github.com/kimminjun0806-hub/resell-note.git`)
 2. [vercel.com](https://vercel.com) 로그인 → **Add New → Project** → `resell-note` 저장소 **Import**
 3. 설정은 그대로 두면 됩니다.
    - **Framework Preset**: `Other`

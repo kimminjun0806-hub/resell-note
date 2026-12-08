@@ -56,6 +56,9 @@
       --accent-ink: #06614a;
       --accent-soft: #e6f7f0;
       --accent-line: #b9e9d8;
+      --accent-btn: #0a7a5b;
+      --accent-btn-ink: #ffffff;
+      --accent-btn-hover: #086349;
       --warn: #b45309;
       --warn-soft: #fdf3e0;
       --danger: #c93b3b;
@@ -84,6 +87,9 @@
       --accent-ink: #a5f3d4;
       --accent-soft: rgba(61, 220, 151, 0.12);
       --accent-line: rgba(61, 220, 151, 0.35);
+      --accent-btn: #3ddc97;
+      --accent-btn-ink: #06231a;
+      --accent-btn-hover: #63e7ae;
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.12);
       --danger: #ff8a8a;
@@ -239,8 +245,8 @@
     .btn:active { transform: translateY(1px); }
     .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
     .btn-primary:hover { background: var(--ink-2); border-color: var(--ink-2); }
-    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn-accent:hover { filter: brightness(0.94); }
+    .btn-accent { background: var(--accent-btn); color: var(--accent-btn-ink); border-color: var(--accent-btn); }
+    .btn-accent:hover { background: var(--accent-btn-hover); border-color: var(--accent-btn-hover); }
     .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
     .btn-ghost:hover { border-color: var(--muted); }
     .btn-quiet { background: transparent; color: var(--ink-2); border-color: transparent; padding: 8px 10px; }
@@ -315,6 +321,7 @@
     }
     .hero-lead {
       margin-top: 16px;
+      text-wrap: pretty;
       max-width: 54ch;
       color: var(--ink-2);
       font-size: 15.5px;
@@ -340,6 +347,67 @@
     .hero-trust span { display: inline-flex; align-items: center; gap: 6px; }
     .hero-trust .ico { color: var(--accent); width: 15px; height: 15px; }
 
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 26px;
+      align-items: center;
+    }
+    .hero-preview {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+      max-width: 420px;
+    }
+    .hp-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-strong);
+      margin-bottom: 12px;
+    }
+    .hp-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex: 0 0 auto;
+    }
+    .hp-name { font-size: 13px; font-weight: 700; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hp-rows { display: flex; flex-direction: column; gap: 7px; }
+    .hp-rows > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+    .hp-rows b { color: var(--ink-2); font-weight: 600; }
+    .hp-be {
+      margin-top: 14px;
+      padding-top: 13px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hp-be > span { font-size: 11.5px; font-weight: 800; color: var(--accent-ink); letter-spacing: 0.01em; }
+    .hp-be strong { font-size: 30px; font-weight: 700; color: var(--ink); line-height: 1.15; letter-spacing: -0.03em; }
+    .hp-be strong span { font-size: 0.5em; color: var(--accent); margin-left: 2px; }
+    .hp-foot {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .hp-foot b { color: var(--accent-ink); font-weight: 700; }
+
     /* ---------- Sections ---------- */
     .section { padding: 52px 0 8px; }
     .section-head { max-width: 62ch; margin-bottom: 22px; }
@@ -354,7 +422,7 @@
       font-family: "JetBrains Mono", ui-monospace, monospace;
     }
     .section-head h2 { font-size: clamp(22px, 4.4vw, 30px); }
-    .section-head p { margin-top: 9px; color: var(--muted); font-size: 15px; }
+    .section-head p { margin-top: 9px; color: var(--muted); font-size: 15px; text-wrap: pretty; }
 
     /* ---------- Cards & forms ---------- */
     .card {
@@ -1051,7 +1119,7 @@
       text-align: center;
     }
     .cta h2 { font-size: clamp(20px, 4.2vw, 26px); }
-    .cta p { margin: 10px auto 0; max-width: 52ch; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .cta p { margin: 10px auto 0; max-width: 52ch; color: var(--muted); font-size: 14px; line-height: 1.7; text-wrap: balance; }
     .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
 
     .site-footer {
@@ -1108,6 +1176,8 @@
     @media (min-width: 960px) {
       .header-nav { display: flex; }
       .hero { padding-top: 64px; }
+      .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 40px; }
+      .hero-preview { justify-self: end; width: 100%; }
       .hero-lead { font-size: 17px; }
       .section { padding-top: 72px; }
       .calc-layout { grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 20px; }
@@ -1150,23 +1220,47 @@
     <!-- ======================= HERO ======================= -->
     <section class="hero">
       <div class="container">
-        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> 리셀을 처음 시작하는 분을 위한 무료 도구</span>
-        <h1>리셀, 처음이어도<br /><span class="hl">본전은 지키고</span> 시작하세요</h1>
-        <p class="hero-lead">
-          매입가만 넣으면 <strong>수수료·배송비까지 빼고 “최소 얼마에 팔아야 손해가 아닌지”</strong> 바로 알려드려요.
-          KREAM·번개장터·당근·스마트스토어 수수료가 한 번에 세팅되고, 4곳 시세 확인과 장부 기록까지 이 화면에서 끝납니다.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#calc">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M8 6h8M8 11h2M14 11h2M8 16h2M14 16h2"></path></svg>
-            본전 판매가 계산하기
-          </a>
-          <a class="btn btn-ghost" href="#guide">3분 감 잡기 가이드</a>
-        </div>
-        <div class="hero-trust">
-          <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg> 회원가입 없음</span>
-          <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg> 입력한 값은 내 브라우저에만 저장</span>
-          <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg> 설치·결제 없이 무료</span>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="dot" aria-hidden="true"></span> 리셀을 처음 시작하는 분을 위한 무료 도구</span>
+            <h1>리셀, 처음이어도<br /><span class="hl">본전은 지키고</span> 시작하세요</h1>
+            <p class="hero-lead">
+              매입가만 넣으면 <strong>수수료·배송비까지 빼고 “최소 얼마에 팔아야 손해가 아닌지”</strong> 바로 알려드려요.
+              KREAM·번개장터·당근·스마트스토어 수수료가 한 번에 세팅되고, 4곳 시세 확인과 장부 기록까지 이 화면에서 끝납니다.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#calc">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M8 6h8M8 11h2M14 11h2M8 16h2M14 16h2"></path></svg>
+                본전 판매가 계산하기
+              </a>
+              <a class="btn btn-ghost" href="#guide">3분 감 잡기 가이드</a>
+            </div>
+            <div class="hero-trust">
+              <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg> 회원가입 없음</span>
+              <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg> 입력한 값은 내 브라우저에만 저장</span>
+              <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg> 설치·결제 없이 무료</span>
+            </div>
+          </div>
+
+          <!-- 예시 영수증 (설명용 · 실제 계산기는 아래) -->
+          <aside class="hero-preview" aria-label="계산 예시">
+            <div class="hp-head">
+              <span class="hp-tag">예시</span>
+              <span class="hp-name">나이키 덩크 로우 판다 270</span>
+            </div>
+            <div class="hp-rows">
+              <div><span>매입가</span><b class="mono">139,000원</b></div>
+              <div><span>배송비</span><b class="mono">4,000원</b></div>
+              <div><span>KREAM 수수료 3%</span><b class="mono">−5,550원</b></div>
+            </div>
+            <div class="hp-be">
+              <span>최소 본전 판매가</span>
+              <strong class="mono">147,423<span>원</span></strong>
+            </div>
+            <div class="hp-foot">
+              185,000원에 팔면 <b class="mono">+36,450원</b>이 남아요
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -1608,6 +1702,10 @@
       var r = Math.round(n);
       return (r > 0 ? "+" : r < 0 ? "−" : "") + wonFmt.format(Math.abs(r)) + "원";
     }
+    function deduce(n) {
+      var v = Math.round(Number(n) || 0);
+      return v <= 0 ? "0원" : "−" + wonFmt.format(v) + "원";
+    }
     function pct(n) {
       if (!isFinite(n)) return "—";
       return (n > 0 ? "+" : n < 0 ? "−" : "") + numFmt.format(Math.abs(n)) + "%";
@@ -1870,11 +1968,11 @@
       // 영수증
       els.rSell.textContent = won(r.sell);
       els.rFeeRate.textContent = "(" + numFmt.format(r.feePct) + "%)";
-      els.rFee.textContent = "−" + won(r.fee);
-      els.rShip.textContent = "−" + won(r.shipping);
-      els.rPack.textContent = "−" + won(r.packaging);
-      els.rExtra.textContent = "−" + won(r.extra);
-      els.rBuy.textContent = "−" + won(r.buy);
+      els.rFee.textContent = deduce(r.fee);
+      els.rShip.textContent = deduce(r.shipping);
+      els.rPack.textContent = deduce(r.packaging);
+      els.rExtra.textContent = deduce(r.extra);
+      els.rBuy.textContent = deduce(r.buy);
       els.rTotal.textContent = wonSigned(r.profit);
       els.rTotal.className = "v mono" + (r.profit < 0 ? " neg" : " pos");
 
